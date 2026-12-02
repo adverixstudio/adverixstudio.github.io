@@ -211,10 +211,23 @@ footer a:hover{color:var(--green)}
 .slide:hover .vbtn.h,.slide:focus-visible .vbtn.h{opacity:1;transform:none}
 @media(hover:none){.vbtn.h{display:none}}
 @media(max-width:600px){.vbtn{right:8px;bottom:8px;font-size:12px;gap:6px;padding:5px 11px 5px 5px}.vbtn i{width:21px;height:21px}.vbtn.v i::after{left:8px;top:5px;border-left-width:8px;border-top-width:5.5px;border-bottom-width:5.5px}}
+nav .dd>button.on{color:var(--green)}nav .dd>button.on::after{content:"";position:absolute;left:0;right:0;bottom:12px;height:2px;background:var(--green)}
+nav{scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+@media(max-width:1000px){nav .dd>button.on::after{bottom:4px}}
+.nextbar .btn{white-space:nowrap;flex:none}.nextbar #nxt{flex:1;min-width:0}
+@media(max-width:600px){.nextbar{gap:10px;margin-top:20px;padding:8px 8px 8px 14px;border-radius:999px;font-size:13px;line-height:1.25}
+.nextbar .btn{padding:10px 18px;font-size:14px;min-height:40px;border-radius:999px}}
+.pick{margin:8px 0 18px;border:0;padding:0}
+.pick summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#0d0f0e;transition:border-color .2s}
+.pick summary::-webkit-details-marker{display:none}
+.pick summary::after{content:"+";color:var(--green);font-size:20px;font-weight:500;line-height:1}
+.pick[open] summary::after{content:"\2013"}
+.pick summary:hover,.pick[open] summary{border-color:var(--green)}
+#pick{margin-top:8px;border:1px solid var(--line);border-radius:8px;padding:6px 10px}
 </style></head>
 <body>
 <header><div class="wrap"><a class="brand" href="#top" aria-label="Adverix Studio home"><img src="assets/images/adverix-logo.png" alt="Adverix Studio" width="190" height="52"></a>
-<nav><a class="on" href="#top">Home</a><a href="#about">About</a><div class="dd"><button type="button" aria-controls="services-menu">Services &#9662;</button><ul id="services-menu"><li><a href="#consulting">Strategic Consulting</a></li><li><a href="#cat1">Advertising &amp; Ad Creative</a></li><li><a href="#cat2">Social Media Management</a></li><li><a href="#cat3">Graphic Design &amp; Branding</a></li><li><a href="#cat4">Video Production &amp; Editing</a></li><li><a href="#cat5">SEO &amp; Digital Marketing</a></li><li><a href="#cat6">Paid Advertising &amp; Campaigns</a></li><li><a href="#cat7">Website &amp; Digital Solutions</a></li><li><a href="#cat8">Content &amp; Copywriting</a></li><li><a href="#cat9">Email &amp; Business Marketing</a></li><li><a href="#cat10">Digital Business Support</a></li></ul></div><a href="#work">Our Work</a><a href="#careers">Careers</a><a href="#quote">Contact</a></nav>
+<nav><a class="on" href="#top">Home</a><div class="dd"><button type="button" aria-controls="services-menu">Services &#9662;</button><ul id="services-menu"><li><a href="#consulting">Strategic Consulting</a></li><li><a href="#cat1">Advertising &amp; Ad Creative</a></li><li><a href="#cat2">Social Media Management</a></li><li><a href="#cat3">Graphic Design &amp; Branding</a></li><li><a href="#cat4">Video Production &amp; Editing</a></li><li><a href="#cat5">SEO &amp; Digital Marketing</a></li><li><a href="#cat6">Paid Advertising &amp; Campaigns</a></li><li><a href="#cat7">Website &amp; Digital Solutions</a></li><li><a href="#cat8">Content &amp; Copywriting</a></li><li><a href="#cat9">Email &amp; Business Marketing</a></li><li><a href="#cat10">Digital Business Support</a></li></ul></div><a href="#work">Our Work</a><a href="#about">About</a><a href="#careers">Careers</a><a href="#quote">Contact</a></nav>
 <div class="hb"><a class="btn talk" data-wa href="#" target="_blank" rel="noopener">Let’s Talk &rarr;</a><a class="btn ghost" data-call href="#">Call now</a></div></div></header>
 <main id="top">
 <div class="hero2"><div class="bgimg" style="--bgimg:url(assets/images/hero-building.jpg)" role="img" aria-label="Adverix Studio building"></div>
@@ -274,7 +287,7 @@ PORTFOLIO.forEach(p=>{const vid=yt(p.video||p.url||p.id),video=!!vid;if(!p.src&&
 <p class="lead">Check the selected services, add your details, then send the message on WhatsApp.</p>
 <div class="quote"><div>
 <label>Selected services</label><div class="chips" id="chips"></div>
-<details class="pick" open><summary>Add or change services</summary><div id="pick"></div></details>
+<details class="pick"><summary>Add or change services</summary><div id="pick"></div></details>
 <label for="nm">Your name</label><input id="nm" autocomplete="name" placeholder="Your name"><div style="height:14px"></div>
 <label for="bz">Business name (optional)</label><input id="bz" placeholder="Business name"></div>
 <div><label for="msg">Message</label><textarea id="msg" placeholder="Select services above and your message will appear here. You can edit it before sending."></textarea><div style="height:14px"></div>
@@ -449,11 +462,18 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")set(false)});
 })();
 </script>
 <script>
-(()=>{const links=[...document.querySelectorAll("nav > a[href^='#']")];
-const map=links.map(a=>[a,document.querySelector(a.getAttribute("href"))]).filter(x=>x[1]);
-const upd=()=>{const y=window.scrollY+Math.round(innerHeight*.4);let cur=map[0];map.forEach(m=>{if(m[1].id==="top"||m[1].offsetTop<=y)cur=m;});
-const hit=map.filter(m=>m[1].id!=="top"&&m[1].offsetTop<=y).pop();links.forEach(a=>a.classList.remove("on"));(hit||map[0])[0].classList.add("on")};
-addEventListener("scroll",upd,{passive:true});upd()})();
+(()=>{const nav=document.querySelector("nav"),q=x=>document.querySelector(x);
+/* page order -> menu item that must glow */
+const items=[[q(".hero2"),q('nav a[href="#top"]')],[q("#services"),q("nav .dd>button")],[q("#work"),q('nav a[href="#work"]')],[q("#about"),q('nav a[href="#about"]')],[q("#careers"),q('nav a[href="#careers"]')],[q("#quote"),q('nav a[href="#quote"]')]].filter(x=>x[0]&&x[1]);
+let last=null,tick=false;
+const upd=()=>{tick=false;const probe=Math.round(innerHeight*.3);let cur=items[0];
+ items.forEach(m=>{if(m[0].getBoundingClientRect().top<=probe)cur=m});
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=items[items.length-1];
+ const el=cur[1];if(el===last)return;last=el;
+ nav.querySelectorAll(".on").forEach(x=>x.classList.remove("on"));el.classList.add("on");
+ if(nav.scrollWidth>nav.clientWidth+2){const a=el.getBoundingClientRect(),n=nav.getBoundingClientRect();
+  if(a.left<n.left+8)nav.scrollBy({left:a.left-n.left-16,behavior:"smooth"});else if(a.right>n.right-8)nav.scrollBy({left:a.right-n.right+16,behavior:"smooth"})}};
+addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});addEventListener("resize",upd);upd()})();
 </script>
 <script>
 (()=>{const sl=document.getElementById("wslider"),pv=document.getElementById("wprev"),nx=document.getElementById("wnext"),dt=document.getElementById("wdots");
@@ -472,6 +492,11 @@ function auto(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
 function rst(){auto()}
 ["pointerenter","focusin","touchstart"].forEach(e=>sl.addEventListener(e,()=>hold=true,{passive:true}));
 ["pointerleave","focusout","touchend"].forEach(e=>sl.addEventListener(e,()=>hold=false,{passive:true}));
-build();auto()})();
+build();
+/* auto-slide starts only when the visitor actually reaches Our Work (starts from project 1), pauses when it leaves the screen */
+if("IntersectionObserver" in window){let first=true;
+ new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){if(first){first=false;sl.scrollLeft=0;upd()}auto()}else clearInterval(timer)}),{threshold:.5}).observe(sl)}
+else auto()})();
 </script>
 </body></html>
